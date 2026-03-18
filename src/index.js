@@ -15,15 +15,17 @@ await cartService.addItem(cart, item01);
 await cartService.addItem(cart, item02);
 await cartService.addItem(cart, item03);
 
+await cartService.displayCart(cart);
+
 // Deletando itens do carrinho
-await cartService.deleteItem(cart, item03.name);
+// await cartService.deleteItem(cart, item03.name);
 
 // Calculando e mostrando o total do carrinho
 console.log("💵 ShopeeCart TOTAL IS:");
 await cartService.totalCart(cart);
 
 // Adicionando itens a wishlist
-console.log("--------------------");
+console.log("\n--------------------");
 await cartService.addItem(myWishlist, item02);
 console.log("💌 LISTA DE DESEJOS:");
 console.log(myWishlist.map((item) => item.name));

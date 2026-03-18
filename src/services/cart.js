@@ -9,6 +9,15 @@
 
 */
 
+async function displayCart(useCart) {
+  console.log("SHOPEE CART LIST...");
+  useCart.forEach((item, index) => {
+    console.log(
+      `${index + 1} | ${item.name} - ${item.price.toFixed(2)} | ${item.quantity}x | Subtotal: ${item.subtotal().toFixed(2)}`,
+    );
+  });
+}
+
 async function addItem(useCart, item) {
   return useCart.push(item);
 }
@@ -25,4 +34,4 @@ async function totalCart(useCart) {
   console.log(result);
 }
 
-export { addItem, deleteItem, totalCart };
+export { addItem, displayCart, deleteItem, totalCart };
