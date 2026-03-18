@@ -1,0 +1,13 @@
+{
+  "name": "shopee-cart",
+  "version": "1.0.0",
+  "description": "Recriando a lógica do carrinho de compras da Shopee",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node src/index.js"
+  },
+  "keywords": [],
+  "author": "luanadplr",
+  "license": "ISC",
+  "type": "module"
+}
