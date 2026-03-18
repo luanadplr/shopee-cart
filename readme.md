@@ -18,6 +18,10 @@ Itens = item.js
 
 Onde é guardado a lógica e as regras de negócio da entidade
 
+### Controller
+
+O arquivo `index.js` é considerado um controller, pois é necessário passar por ele para acessar os services da aplicação
+
 ### O que vamos aprender?
 
 - Modularizar projetos
