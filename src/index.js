@@ -9,11 +9,15 @@ console.log("🛒 Welcome to the your Shopee Cart!");
 const item01 = await createItem("Pincel de Unha 💅", 20.99, 7);
 const item02 = await createItem("Esmalte - Efeito Gel", 39.99, 3);
 const item03 = await createItem("Pelúcia Cheetara 🐈‍⬛", 0.99, 20);
+const item04 = await createItem("Teste...", 2, 2);
 
 // Adicionando itens ao carrinho
 await cartService.addItem(cart, item01);
 await cartService.addItem(cart, item02);
 await cartService.addItem(cart, item03);
+await cartService.addItem(cart, item04);
+
+await cartService.removeItem(cart, item04);
 
 await cartService.displayCart(cart);
 
@@ -21,7 +25,6 @@ await cartService.displayCart(cart);
 // await cartService.deleteItem(cart, item03.name);
 
 // Calculando e mostrando o total do carrinho
-console.log("💵 ShopeeCart TOTAL IS:");
 await cartService.totalCart(cart);
 
 // Adicionando itens a wishlist

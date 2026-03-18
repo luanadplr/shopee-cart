@@ -2,6 +2,7 @@
 
 /*
 
+-> Mostrar os itens do carrinho
 -> Adicionar um item ao carrinho
 -> Deletar um item do carrinho -> Exclui o item por inteiro
 -> Remover item -> Remove certa quantidade de um item do carrinho
@@ -27,11 +28,30 @@ async function deleteItem(useCart, name) {
   if (index !== -1) useCart.splice(index, 1);
 }
 
-async function removeItem(useCart, index) {}
+async function removeItem(useCart, item) {
+  // 1. Encontrar o índice do item
+  const indexFound = useCart.findIndex((i) => i.name === item.name);
+
+  // 2. Caso não encontre o item
+  if (indexFound === -1) return;
+
+  // 3. Caso a quantidade de itens for maior que 1; subtrair a quantidade
+  if (useCart[indexFound].quantity > 1) {
+    useCart[indexFound].quantity -= 1;
+    return;
+  }
+
+  // 4. Caso a quantidade de itens for igual a 1; excluir o item
+  if (useCart[indexFound].quantity === 1) {
+    useCart.splice(indexFound, 1);
+    return;
+  }
+}
 
 async function totalCart(useCart) {
   const result = useCart.reduce((acc, item) => acc + item.subtotal(), 0);
+  console.log("💵 ShopeeCart TOTAL IS:");
   console.log(result);
 }
 
-export { addItem, displayCart, deleteItem, totalCart };
+export { addItem, displayCart, deleteItem, removeItem, totalCart };
