@@ -9,7 +9,17 @@
 
 */
 
-async function addItem(useCart) {}
+async function addItem(useCart, item) {
+  return useCart.push(item);
+}
+
 async function deleteItem(useCart, name) {}
+
 async function removeItem(useCart, index) {}
-async function totalCart(useCart) {}
+
+async function totalCart(useCart) {
+  const result = useCart.reduce((acc, item) => acc + item.subtotal(), 0);
+  console.log(result);
+}
+
+export { addItem, totalCart };
